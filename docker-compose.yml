@@ -1,0 +1,20 @@
+services:
+  api:
+    build:
+      context: ./backend
+      dockerfile: ./src/OrderAccumulator.Api/Dockerfile
+    environment:
+      - ASPNETCORE_URLS=http://0.0.0.0:5000
+    ports:
+      - "5000:5000"
+
+  web:
+    build:
+      context: ./frontend/order-generator
+      dockerfile: Dockerfile
+      args:
+        - VITE_API_BASE_URL=
+    depends_on:
+      - api
+    ports:
+      - "8080:80"
